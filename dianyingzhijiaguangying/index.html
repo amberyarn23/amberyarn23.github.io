@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电影之家_电影之家品牌官网_电影之家观影社区</title>
+<meta name="description" content="电影之家是专注影迷的观影分享社区，汇集经典影片解读、新片资讯、影评榜单与观影活动，为电影爱好者提供可信赖的光影内容与交流空间。">
+<meta name="theme-color" content="#16233b">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#16233b;
+  --ink-2:#27354f;
+  --brand:#c8452d;
+  --brand-2:#e8a13a;
+  --paper:#f4f6fb;
+  --card:#ffffff;
+  --muted:#5b6678;
+  --line:#dde3ee;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(22,35,59,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:92%;max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.35;font-weight:700;letter-spacing:.5px}
+h1{font-size:clamp(1.8rem,4.2vw,3rem)}
+h2{font-size:clamp(1.4rem,2.8vw,2rem)}
+h3{font-size:clamp(1.05rem,1.8vw,1.25rem)}
+p{color:var(--ink-2)}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(22,35,59,.96);
+  backdrop-filter:blur(8px);
+  color:#eef2f9;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.3rem;font-weight:800;letter-spacing:1px}
+.logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:inline-block;box-shadow:0 0 0 3px rgba(232,161,58,.18)}
+.logo span{color:#fff}
+nav ul{display:flex;gap:1.6rem;font-size:.95rem}
+nav a{position:relative;padding:.25rem 0;color:#d6ddeb;transition:color .2s}
+nav a:hover,nav a:focus-visible{color:#fff}
+nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--brand-2);transition:width .25s}
+nav a:hover::after,nav a:focus-visible::after{width:100%}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;padding:.4rem .7rem;border-radius:10px;font-size:1rem;cursor:pointer}
+.burger:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  color:#f6f8fc;
+  background:linear-gradient(120deg,#16233b 0%,#22314e 52%,#3a2a34 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 82% 22%,rgba(232,161,58,.22),transparent 45%),
+    radial-gradient(circle at 12% 85%,rgba(200,69,45,.25),transparent 50%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:4.2rem 0 4.6rem}
+.hero h1 span{background:linear-gradient(90deg,var(--brand-2),#ffd48a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c9d3e6;margin-top:1.1rem;font-size:1.02rem;max-width:36em}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.hero-tags li{font-size:.85rem;padding:.35rem .85rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#e3e9f5}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#e0533a);color:#fff;box-shadow:0 8px 20px rgba(200,69,45,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(200,69,45,.45)}
+.btn-ghost{background:transparent;color:#f0f4fb;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-figure{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.38);transform:rotate(1.2deg)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:1.4rem .95rem .7rem;font-size:.8rem;color:#f0f4fb;
+  background:linear-gradient(to top,rgba(10,16,28,.85),transparent);
+}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.6rem;font-size:.85rem;color:#c9d3e6}
+.hero-stats strong{display:block;font-size:1.5rem;color:#fff;font-weight:800;letter-spacing:.5px}
+
+/* Section base */
+section{padding:3.6rem 0}
+.sec-head{max-width:44em;margin-bottom:2rem}
+.sec-head .kicker{display:inline-block;font-size:.78rem;letter-spacing:2px;color:var(--brand);font-weight:700;margin-bottom:.5rem}
+.sec-head p{color:var(--muted);margin-top:.7rem;font-size:.95rem}
+.alt-bg{background:#eef1f8}
+
+/* Cards */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+  border:1px solid var(--line);
+  display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 18px 38px rgba(22,35,59,.16)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .4s}
+.card:hover img{transform:scale(1.04)}
+.card-body{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.tag{display:inline-block;font-size:.74rem;padding:.16rem .6rem;border-radius:999px;background:rgba(200,69,45,.1);color:var(--brand);font-weight:700;align-self:flex-start;letter-spacing:.5px}
+.card-body p{font-size:.92rem;color:var(--muted)}
+.card-meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:#8a94a6;padding-top:.6rem;border-top:1px dashed var(--line)}
+
+/* Filter + list */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.86rem;cursor:pointer;
+  transition:all .2s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"],.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(200,69,45,.3)}
+.search-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem}
+.search-row input{
+  flex:1;min-width:200px;padding:.62rem 1rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.92rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-row input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.empty{display:none;padding:2rem;text-align:center;color:var(--muted);background:#fff;border-radius:var(--radius);border:1px dashed var(--line);font-size:.92rem}
+.empty.show{display:block}
+.review-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:1.05rem 1.2rem;display:flex;gap:1rem;align-items:flex-start;
+  transition:border-color .2s,box-shadow .2s;
+}
+.review-item:hover{border-color:#f0c3b7;box-shadow:0 8px 22px rgba(22,35,59,.08)}
+.avatar{width:44px;height:44px;border-radius:50%;flex:0 0 auto;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.review-main{flex:1;min-width:0}
+.review-main h3{font-size:1rem;margin-bottom:.2rem}
+.review-main .stars{color:var(--brand-2);font-size:.85rem;letter-spacing:2px}
+.review-main p{font-size:.9rem;color:var(--muted);margin-top:.35rem}
+.review-actions{display:flex;gap:.5rem;align-items:center;margin-top:.6rem}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.22rem .75rem;font-size:.78rem;cursor:pointer;color:var(--muted);
+  font-family:inherit;transition:all .2s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.liked{background:rgba(200,69,45,.1);border-color:var(--brand);color:var(--brand);font-weight:700}
+.mini-btn.saved{background:rgba(232,161,58,.16);border-color:var(--brand-2);color:#8c5c0b;font-weight:700}
+
+/* Stats band */
+.band{background:linear-gradient(120deg,#1d2b45,#16233b);color:#eaf0fa;border-radius:22px;padding:2.4rem 1.6rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;text-align:center}
+.band strong{display:block;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--brand-2);font-weight:800}
+.band span{font-size:.85rem;color:#b9c5da}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.split figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.split img{aspect-ratio:5/4;object-fit:cover}
+.split h2{margin-bottom:.9rem}
+.split p{font-size:.96rem;color:var(--muted);margin-bottom:.8rem}
+.checklist li{position:relative;padding-left:1.6rem;margin-bottom:.55rem;font-size:.94rem;color:var(--ink-2)}
+.checklist li::before{content:"◆";position:absolute;left:0;color:var(--brand);font-size:.8rem;top:.15rem}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:56em}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.2rem 1.1rem;transition:box-shadow .2s}
+.faq details[open]{box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;list-style:none;padding:.9rem 0;font-weight:600;font-size:.98rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:700;font-size:1.1rem}
+.faq details[open] summary::after{content:"－"}
+.faq details p{font-size:.9rem;color:var(--muted);padding:0 0 1rem}
+
+/* Footer */
+footer{background:#121c2e;color:#b9c5da;padding:3.2rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.2rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem}
+footer p{color:#9aa9c2;font-size:.9rem}
+footer ul li{margin-bottom:.5rem;font-size:.9rem}
+footer a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.82rem;color:#8a9ab5}
+.copy-line{cursor:pointer;border-bottom:1px dashed #5b6678}
+.copy-line:hover{color:#fff}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#16233b;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s;z-index:99;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{
+  position:fixed;inset:0;background:rgba(12,18,30,.6);display:flex;align-items:center;justify-content:center;
+  padding:1.2rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:80;
+}
+.overlay.show{opacity:1;pointer-events:auto}
+.modal{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.6rem 1.5rem;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:translateY(10px);transition:transform .25s}
+.overlay.show .modal{transform:translateY(0)}
+.modal h3{margin-bottom:.5rem}
+.modal p{font-size:.9rem;color:var(--muted);margin-bottom:1rem}
+.modal label{display:block;font-size:.85rem;color:var(--ink-2);margin:.6rem 0 .25rem;font-weight:600}
+.modal input,.modal textarea,.modal select{
+  width:100%;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:.9rem;color:var(--ink);background:#fbfcfe;
+}
+.modal input:focus,.modal textarea:focus,.modal select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.modal-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.1rem}
+.modal-close{position:absolute;top:0;right:0}
+
+#backTop{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(200,69,45,.4);
+  opacity:0;pointer-events:none;transition:all .3s;z-index:60;
+}
+#backTop.show{opacity:1;pointer-events:auto}
+#backTop:hover{transform:translateY(-3px)}
+
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--brand-2);outline-offset:2px;
+}
+
+@media (max-width:960px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0 3.4rem}
+  .hero-figure{transform:none;max-width:560px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .band{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;gap:1.6rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  nav ul{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#16233b;flex-direction:column;gap:0;padding:.5rem 1rem 1rem;
+    border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 18px 30px rgba(0,0,0,.3);
+  }
+  nav ul.open{display:flex}
+  nav ul li{padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.07)}
+  .burger{display:inline-block}
+  header{position:sticky}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .band{grid-template-columns:1fr 1fr;padding:1.8rem 1rem}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="电影之家首页"><span class="dot" aria-hidden="true"></span><span>电影之家</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="siteNav" aria-label="打开导航菜单">☰ 菜单</button>
+    <nav aria-label="主导航">
+      <ul id="siteNav">
+        <li><a href="#about">关于电影之家</a></li>
+        <li><a href="#picks">精选片单</a></li>
+        <li><a href="#reviews">影评口碑</a></li>
+        <li><a href="#scene">观影场景</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <h1 id="hero-title">电影之家<span> 光影同路人</span>的观影社区</h1>
+        <p>电影之家是一个为真正热爱电影的人准备的内容社区。我们细读经典、追踪新片、整理片单，也记录那些在银幕之后依然回响的故事。从好莱坞黄金年代到华语作者电影，从类型片节奏到长镜头美学，电影之家把碎片化的观影经验，整理成可以反复翻阅的光影档案。</p>
+        <ul class="hero-tags">
+          <li>经典影片解读</li>
+          <li>新片资讯速递</li>
+          <li>影评榜单</li>
+          <li>线下观影会</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#picks">浏览精选片单</a>
+          <button class="btn btn-ghost" id="shareBtn" type="button">分享本页</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1280+</strong>深度影评档案</div>
+          <div><strong>46</strong>城市观影小组</div>
+          <div><strong>9.2</strong>社区平均评分</div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=70" alt="电影之家观影厅内整齐排列的红色座椅与银幕光影" loading="lazy" width="1000" height="750">
+        <figcaption>电影之家 · 城市观影厅实景，每月举办主题放映与映后交流。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">ABOUT</span>
+        <h2 id="about-title">电影之家是什么：一座为影迷建造的光影客厅</h2>
+        <p>电影之家不是冷冰冰的资料库，也不是追热点的快讯站。我们更愿意把它看作一间开放的光影客厅：有人带着刚看完的片子来聊天，有人在这里找到下一部想看的电影，也有人因为一句影评重新理解了某个镜头。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="电影之家编辑在暗色调放映室中整理影片胶片资料" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">内容体系</span>
+            <h3>细读而非速览</h3>
+            <p>电影之家坚持为每部入选影片建立完整的观看档案，包含创作背景、镜头语言、主题解读与延伸片单，让一次观看变成一次系统的电影学习。</p>
+            <div class="card-meta"><span>光影档案组</span><span>持续更新</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="电影之家社区成员在放映后围坐交流观影感受" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">社区氛围</span>
+            <h3>观点先于立场</h3>
+            <p>在电影之家，我们鼓励有理有据的分歧。喜欢一部冷门片、质疑一部热门片，都可以被认真回应，评论区的规则只有一条：讨论电影，而不是攻击观影的人。</p>
+            <div class="card-meta"><span>社区运营组</span><span>每周精选</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="电影之家线下放映活动的老式放映机与光束" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">线下连接</span>
+            <h3>从屏幕走到身边</h3>
+            <p>电影之家在全国四十余座城市组织主题观影会与映后谈，把线上讨论延伸为面对面的交流，也让许多只存在于评论区 ID 背后的影迷成为朋友。</p>
+            <div class="card-meta"><span>城市观影组</span><span>每月场次</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Picks -->
+  <section id="picks" class="alt-bg" aria-labelledby="picks-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">CURATED</span>
+        <h2 id="picks-title">精选片单：电影之家本周推荐</h2>
+        <p>片单由电影之家编辑与社区资深影迷共同维护，按主题、年代与类型交叉整理。点击标签可筛选，也可直接搜索片名或导演。</p>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="pickSearch" placeholder="搜索片名、导演或主题，例如「长镜头」「黑色电影」" aria-label="搜索片单">
+        <button class="chip active" type="button" data-filter="all" aria-pressed="true">全部</button>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="片单分类筛选">
+        <button class="chip" type="button" data-filter="经典" aria-pressed="false">经典重看</button>
+        <button class="chip" type="button" data-filter="新片" aria-pressed="false">新片前瞻</button>
+        <button class="chip" type="button" data-filter="华语" aria-pressed="false">华语作者电影</button>
+        <button class="chip" type="button" data-filter="类型" aria-pressed="false">类型片研究</button>
+      </div>
+
+      <div class="grid grid-3" id="pickGrid">
+        <article class="card pick" data-cat="经典" data-key="罗马假日 经典 爱情 奥黛丽赫本 黑白电影">
+          <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=70" alt="电影之家经典重看片单中的老式电影海报与放映机" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">经典重看</span>
+            <h3>重看《罗马假日》</h3>
+            <p>这不是一则童话，而是一堂关于克制的表演课。电影之家从赫本的眼神与城市空间调度切入，重读这部让全世界记住一座城市的作品。</p>
+            <div class="card-meta"><span>光影档案组</span><span>12 篇解读</span></div>
+          </div>
+        </article>
+        <article class="card pick" data-cat="新片" data-key="新片 前瞻 科幻 长镜头 年度期待">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="电影之家新片前瞻专题中的科幻电影光影氛围" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">新片前瞻</span>
+            <h3>年度科幻新作观察</h3>
+            <p>电影之家整理了本年度值得留意的科幻新作，从视觉概念到声音设计，逐项分析它们在类型框架内的新尝试，并给出观影前的准备片单。</p>
+            <div class="card-meta"><span>新片观察组</span><span>持续追踪</span></div>
+          </div>
+        </article>
+        <article class="card pick" data-cat="华语" data-key="华语 作者电影 长镜头 现实主义 城市">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70" alt="电影之家华语作者电影专题中的城市夜景与电影感构图" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">华语作者</span>
+            <h3>城市里的长镜头</h3>
+            <p>从街巷到天桥，华语作者电影常用一个不断移动的长镜头，把人物命运与城市肌理缝在一起。电影之家沿时间线梳理这一手法的演变。</p>
+            <div class="card-meta"><span>华语研究组</span><span>9 篇专题</span></div>
+          </div>
+        </article>
+        <article class="card pick" data-cat="类型" data-key="类型 黑色电影 悬疑 光影 犯罪">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="电影之家黑色电影专题中低照度影院的悬疑氛围" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">类型研究</span>
+            <h3>黑色电影的低调光</h3>
+            <p>百叶窗的影子、湿漉漉的街道、永远说不清动机的主角。电影之家从布光与构图出发，拆解黑色电影为何至今仍在被不断借用。</p>
+            <div class="card-meta"><span>类型片小组</span><span>15 部片单</span></div>
+          </div>
+        </article>
+        <article class="card pick" data-cat="新片" data-key="新片 纪录片 独立电影 影展 首映">
+          <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=800&q=70" alt="电影之家影展前线专题中的红毯与放映现场" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">新片前瞻</span>
+            <h3>影展前线手记</h3>
+            <p>电影之家特约作者从影展现场发回手记，记录首映场的真实反应、主创交流内容与值得关注的独立纪录片，帮助影迷提前建立观影坐标。</p>
+            <div class="card-meta"><span>特约作者</span><span>现场前线</span></div>
+          </div>
+        </article>
+        <article class="card pick" data-cat="经典" data-key="经典 默片 配乐 修复 影史">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="电影之家默片修复专题中的复古放映胶片与光束" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">经典重看</span>
+            <h3>默片修复与现场配乐</h3>
+            <p>当一百年前的默片配上现场乐队，影像的呼吸会重新被听见。电影之家记录了几场修复放映的现场，并介绍默片表演体系的独特之处。</p>
+            <div class="card-meta"><span>影史修复组</span><span>6 场记录</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="pickEmpty">没有找到匹配的片单条目。换一个关键词，或点击「全部」回到完整片单。</p>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">REVIEWS</span>
+        <h2 id="reviews-title">影评口碑：电影之家社区真实在聊什么</h2>
+        <p>以下内容来自电影之家社区成员的公开讨论摘要，你可以点赞或收藏感兴趣的评论，也可以在「加入我们」中提交自己的观影笔记。</p>
+      </div>
+      <div class="grid" id="reviewList" style="gap:1rem">
+        <article class="review-item">
+          <div class="avatar" aria-hidden="true">林</div>
+          <div class="review-main">
+            <h3>林间放映员 · 评《城市里的长镜头》专题</h3>
+            <div class="stars" aria-label="评分五星">★★★★★</div>
+            <p>看完电影之家的这篇长镜头梳理，我回头重看了一遍片中那段四分钟的天桥行走。原来镜头的轻微晃动不是失误，而是人物情绪的外化。这样的解读比单纯打分有价值得多。</p>
+            <div class="review-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">❤ 喜欢 <span class="like-num">128</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="review-item">
+          <div class="avatar" aria-hidden="true">周</div>
+          <div class="review-main">
+            <h3>周末场记 · 评黑色电影片单</h3>
+            <div class="stars" aria-label="评分四星半">★★★★☆</div>
+            <p>电影之家的黑色电影片单排序很讲究，从入门到进阶不会一上来就把人劝退。按着看了一个月，再看新片里的低调光布光，明显能看出致敬的出处了，收获很实在。</p>
+            <div class="review-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">❤ 喜欢 <span class="like-num">96</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="review-item">
+          <div class="avatar" aria-hidden="true">许</div>
+          <div class="review-main">
+            <h3>许一帧 · 评影展前线手记</h3>
+            <div class="stars" aria-label="评分五星">★★★★★</div>
+            <p>影展手记里最打动我的不是红毯，而是作者写首映结束后观众沉默的那十几秒。电影之家愿意花篇幅记录这种细节，说明它真的在乎观影本身，而不只是热度。</p>
+            <div class="review-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">❤ 喜欢 <span class="like-num">204</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div style="margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.8rem">
+        <button class="btn btn-primary" id="openReviewModal" type="button">写一条影评</button>
+        <button class="btn btn-ghost" id="copyBtn" type="button" style="color:var(--ink);border-color:var(--line)">复制本页链接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats band -->
+  <section aria-label="电影之家社区数据">
+    <div class="wrap">
+      <div class="band">
+        <div><strong>1280+</strong><span>深度影评与专题</span></div>
+        <div><strong>46</strong><span>城市观影小组</span></div>
+        <div><strong>23万</strong><span>注册影迷成员</span></div>
+        <div><strong>9.2</strong><span>社区平均评分</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene -->
+  <section id="scene" aria-labelledby="scene-title">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=70" alt="电影之家成员在大银幕前进行映后交流的观影场景" loading="lazy" width="900" height="720">
+      </figure>
+      <div>
+        <span class="kicker">SCENE</span>
+        <h2 id="scene-title">一日观影在电影之家如何展开</h2>
+        <p>电影之家把一次完整的观影拆成三个阶段：看之前的准备、看片时的专注、看之后的讨论。我们希望每一次走进影院，都不只是消费两个小时。</p>
+        <ul class="checklist">
+          <li><strong>看前：</strong>先读电影之家的「观影准备」，了解导演脉络、主创背景与相关片单，避免被剧透式营销带偏。</li>
+          <li><strong>看中：</strong>专注银幕，手机静音。电影之家倡导安静观影，不录制、不解说、不随意走动。</li>
+          <li><strong>看后：</strong>映后三十问是电影之家社区的保留环节，从人物动机聊到声音设计，把感受整理成可交流的观点。</li>
+          <li><strong>延伸：</strong>每场主题放映都会配套一份延伸片单，方便影迷顺着兴趣继续深入。</li>
+        </ul>
+        <p style="margin-top:1rem">如果你所在的城市还没有电影之家观影小组，也可以在「加入我们」中发起申请，达到最低人数后，我们会协助完成场地联络与片源协调。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">关于电影之家的常见问题</h2>
+        <p>以下问题来自新成员的常见疑问，展开可查看解答。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>电影之家是免费的吗？</summary>
+          <p>电影之家的公开内容、片单与影评阅读全部免费。线下观影活动仅收取场地与片源成本费用，收支明细会在每场活动后向参与者公开。会员增值服务完全自愿，不影响基础阅读体验。</p>
+        </details>
+        <details>
+          <summary>怎样参与电影之家的影评撰写？</summary>
+          <p>注册后即可在影评区发表评论；希望撰写长篇专题的成员，可在「加入我们」提交样稿，通过编辑审核后成为特约作者。电影之家更看重真诚的观察，而不是固定的文风模板。</p>
+        </details>
+        <details>
+          <summary>线下观影会如何报名？</summary>
+          <p>登录后在所在城市的观影小组页面查看场次，按说明报名即可。每场人数有限，报名后如无法到场请提前取消，把名额留给其他影迷。电影之家会在开场前发送提醒。</p>
+        </details>
+        <details>
+          <summary>片单里的影片在哪里可以看到？</summary>
+          <p>电影之家尊重版权，不提供任何片源下载或在线播放。片单仅用于观影指引，具体观看渠道请以正版平台与院线信息为准。修复放映场次以合作影院的正式排片为准确认。</p>
+        </details>
+        <details>
+          <summary>我可以向电影之家投稿吗？</summary>
+          <p>可以。电影之家长期接受影评、影史梳理与影展观察类投稿，题材不限时代与地区。请在投稿入口附上标题、正文与作者简介，编辑会在十个工作日内回复处理结果。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join / CTA -->
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">JOIN US</span>
+        <h2 id="join-title">加入电影之家，让好电影被认真看见</h2>
+        <p>无论你是刚入门的影迷，还是已经能随手说出三个长镜头的资深观众，电影之家都欢迎你带着自己的观影经验加入。写下第一篇影评，或许就是下一位影迷的入门指引。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card" style="padding:1.4rem 1.5rem">
+          <h3>成为社区影评人</h3>
+          <p style="margin-top:.5rem;color:var(--muted);font-size:.93rem">提交你的观影笔记，电影之家编辑会给出修改建议并协助推荐至首页。持续供稿可获得线下观影会优先报名资格。</p>
+          <div class="card-meta" style="margin-top:1rem"><span>投稿入口</span><button class="mini-btn" id="openJoinModal" type="button">立即申请</button></div>
+        </article>
+        <article class="card" style="padding:1.4rem 1.5rem">
+          <h3>发起城市观影小组</h3>
+          <p style="margin-top:.5rem;color:var(--muted);font-size:.93rem">填写你所在的城市与常去的影院，电影之家会协助你召集同城影迷、策划主题放映，并为首次活动提供流程手册。</p>
+          <div class="card-meta" style="margin-top:1rem"><span>城市合作</span><button class="mini-btn" id="openCityModal" type="button">了解流程</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>电影之家</h3>
+        <p>电影之家是一个面向影迷的光影内容与观影社区，专注经典影片解读、新片观察、影评榜单与线下观影活动。我们希望每一部被认真观看的电影，都能在这里找到回响。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">关于电影之家</a></li>
+          <li><a href="#picks">精选片单</a></li>
+          <li><a href="#reviews">影评口碑</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>邮箱：hello@dianyingzhijia.example</li>
+          <li>合作：cooperate@dianyingzhijia.example</li>
+          <li>办公时间：周一至周五 10:00–18:00</li>
+          <li><span class="copy-line" id="copyMail" role="button" tabindex="0">点击复制联系邮箱</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 电影之家 · 保留所有权利</span>
+      <span>页面内容为社区影迷观点集合，片单仅供观影参考</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Review Modal -->
+<div class="overlay" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+  <div class="modal" style="position:relative">
+    <h3 id="reviewModalTitle">写一条影评</h3>
+    <p>你的影评会先进入电影之家编辑审核队列，通过后在影评区展示。</p>
+    <form id="reviewForm">
+      <label for="rvName">昵称</label>
+      <input id="rvName" name="name" type="text" placeholder="例如：周末场记" required>
+      <label for="rvTitle">标题</label>
+      <input id="rvTitle" name="title" type="text" placeholder="一句话概括你的观点" required>
+      <label for="rvBody">正文</label>
+      <textarea id="rvBody" name="body" rows="4" placeholder="聊聊镜头、表演或某个让你难忘的瞬间" required></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close="reviewModal" style="color:var(--ink);border-color:var(--line)">取消</button>
+        <button class="btn btn-primary" type="submit">提交影评</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Join Modal -->
+<div class="overlay" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+  <div class="modal" style="position:relative">
+    <h3 id="joinModalTitle">申请成为电影之家影评人</h3>
+    <p>填写基本信息，编辑会在十个工作日内与你联系。</p>
+    <form id="joinForm">
+      <label for="jnName">昵称</label>
+      <input id="jnName" type="text" placeholder="你的常用笔名" required>
+      <label for="jnMail">邮箱</label>
+      <input id="jnMail" type="email" placeholder="用于接收审核结果" required>
+      <label for="jnTopic">擅长方向</label>
+      <select id="jnTopic">
+        <option>经典影片解读</option>
+        <option>新片观察</option>
+        <option>类型片研究</option>
+        <option>华语作者电影</option>
+        <option>影展与修复放映</option>
+      </select>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close="joinModal" style="color:var(--ink);border-color:var(--line)">取消</button>
+        <button class="btn btn-primary" type="submit">提交申请</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- City Modal -->
+<div class="overlay" id="cityModal" role="dialog" aria-modal="true" aria-labelledby="cityModalTitle">
+  <div class="modal">
+    <h3 id="cityModalTitle">城市观影小组发起流程</h3>
+    <p>电影之家会为发起人提供完整的支持。</p>
+    <ul class="checklist" style="margin-bottom:.6rem">
+      <li>提交城市与常去影院信息，确认同城已有至少 8 位影迷意向。</li>
+      <li>与电影之家运营组沟通首次放映主题与片源渠道。</li>
+      <li>获取活动流程手册、映后讨论提纲与签到模板。</li>
+      <li>活动结束后提交简要记录，即可成为电影之家城市合作小组。</li>
+    </ul>
+    <div class="modal-actions">
+      <button class="btn btn-primary" type="button" data-close="cityModal">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "电影之家",
+  "url": "https://www.dianyingzhijia.example/",
+  "description": "电影之家是面向影迷的光影内容与观影社区，提供经典影片解读、新片观察、影评榜单与线下观影活动。",
+  "email": "hello@dianyingzhijia.example",
+  "foundingDate": "2019-04-12",
+  "sameAs": [
+    "https://www.dianyingzhijia.example/about"
+  ],
+  "knowsAbout": ["电影", "影评", "经典影片解读", "观影社区"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "电影之家",
+  "url": "https://www.dianyingzhijia.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.dianyingzhijia.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  /* Mobile nav */
+  var burger = document.getElementById("burger");
+  var siteNav = document.getElementById("siteNav");
+  burger.addEventListener("click", function(){
+    var open = siteNav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.textContent = open ? "✕ 关闭" : "☰ 菜单";
+  });
+  siteNav.addEventListener("click", function(e){
+    if(e.target.tagName === "A" && window.innerWidth <= 720){
+      siteNav.classList.remove("open");
+      burger.setAttribute("aria-expanded","false");
+      burger.textContent = "☰ 菜单";
+    }
+  });
+
+  /* Picks filter + search */
+  var searchInput = document.getElementById("pickSearch");
+  var chips = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".pick"));
+  var emptyEl = document.getElementById("pickEmpty");
+  var activeFilter = "all";
+
+  function applyFilter(){
+    var q = (searchInput.value || "").trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute("data-cat") || "";
+      var key = (card.getAttribute("data-key") || "").toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var matchCat = (activeFilter === "all") || cat === activeFilter;
+      var matchQ = !q || key.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = matchCat && matchQ;
+      card.style.display = show ? "" : "none";
+      if(show) visible++;
+    });
+    emptyEl.classList.toggle("show", visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      activeFilter = chip.getAttribute("data-filter");
+      chips.forEach(function(c){
+        var on = c === chip;
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener("input", applyFilter);
+
+  /* Like & Save */
+  document.querySelectorAll(".like-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var num = btn.querySelector(".like-num");
+      var liked = btn.classList.toggle("liked");
+      btn.setAttribute("aria-pressed", liked ? "true" : "false");
+      var n = parseInt(num.textContent, 10) || 0;
+      num.textContent = liked ? n + 1 : Math.max(0, n - 1);
+      toast(liked ? "已加入你的喜欢列表" : "已取消喜欢");
+    });
+  });
+
+  document.querySelectorAll(".save-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var saved = btn.classList.toggle("saved");
+      btn.setAttribute("aria-pressed", saved ? "true" : "false");
+      btn.textContent = saved ? "★ 已收藏" : "☆ 收藏";
+      toast(saved ? "影评已收藏到电影之家个人书架" : "已取消收藏");
+    });
+  });
+
+  /* Modals */
+  function openModal(id){
+    var m = document.getElementById(id);
+    if(!m) return;
+    m.classList.add("show");
+    var first = m.querySelector("input, textarea, select, button");
+    if(first) setTimeout(function(){ first.focus(); }, 120);
+  }
+  function closeModal(id){
+    var m = document.getElementById(id);
+    if(m) m.classList.remove("show");
+  }
+  document.querySelectorAll("[data-close]").forEach(function(btn){
+    btn.addEventListener("click", function(){ closeModal(btn.getAttribute("data-close")); });
+  });
+  document.querySelectorAll(".overlay").forEach(function(ov){
+    ov.addEventListener("click", function(e){
+      if(e.target === ov) ov.classList.remove("show");
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      document.querySelectorAll(".overlay.show").forEach(function(ov){ ov.classList.remove("show"); });
+    }
+  });
+
+  var openReviewModal = document.getElementById("openReviewModal");
+  if(openReviewModal) openReviewModal.addEventListener("click", function(){ openModal("reviewModal"); });
+  var openJoinModal = document.getElementById("openJoinModal");
+  if(openJoinModal) openJoinModal.addEventListener("click", function(){ openModal("joinModal"); });
+  var openCityModal = document.getElementById("openCityModal");
+  if(openCityModal) openCityModal.addEventListener("click", function(){ openModal("cityModal"); });
+
+  var reviewForm = document.getElementById("reviewForm");
+  if(reviewForm) reviewForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    closeModal("reviewModal");
+    toast("影评已提交，电影之家编辑会尽快审核");
+    reviewForm.reset();
+  });
+  var joinForm = document.getElementById("joinForm");
+  if(joinForm) joinForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    closeModal("joinModal");
+    toast("申请已收到，十个工作日内回复");
+    joinForm.reset();
+  });
+
+  /* Copy link / mail */
+  function copyText(text, okMsg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, function(){ toast("复制失败，请手动复制"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast(okMsg); } catch(err){ toast("复制失败，请手动复制"); }
+      document.body.removeChild(ta);
+    }
+  }
+  var copyBtn = document.getElementById("copyBtn");
+  if(copyBtn) copyBtn.addEventListener("click", function(){
+    copyText(window.location.href, "本页链接已复制");
+  });
+  var copyMail = document.getElementById("copyMail");
+  if(copyMail){
+    function doMail(){
+      copyText("hello@dianyingzhijia.example", "联系邮箱已复制");
+    }
+    copyMail.addEventListener("click", doMail);
+    copyMail.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); doMail(); }
+    });
+  }
+
+  /* Share */
+  var shareBtn = document.getElementById("shareBtn");
+  if(shareBtn) shareBtn.addEventListener("click", function(){
+    var data = { title: "电影之家", text: "电影之家 · 光影同路人的观影社区", url: window.location.href };
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+    } else {
+      copyText(window.location.href, "分享链接已复制，可粘贴给影迷朋友");
+    }
+  });
+
+  /* Back to top */
+  var backTop = document.getElementById("backTop");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 420){ backTop.classList.add("show"); }
+    else { backTop.classList.remove("show"); }
+  }, { passive: true });
+  backTop.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+})();
+</script>
+</body>
+  </html>
